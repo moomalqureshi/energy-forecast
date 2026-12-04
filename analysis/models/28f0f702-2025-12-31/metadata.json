@@ -1,0 +1,32 @@
+{
+  "version": "28f0f702-2025-12-31",
+  "config_hash": "28f0f7024b28da8aae0c1b7bf02ecc5dfb4a172a6d0bab88b361a63fa3902b1d",
+  "train_end": "2025-12-31",
+  "train_rows": 52600,
+  "features": [
+    "clock_sin",
+    "clock_cos",
+    "dow",
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "trend_days",
+    "lag2",
+    "lag7",
+    "mean7",
+    "temp",
+    "temp_day_mean",
+    "hdd",
+    "cdd",
+    "wind"
+  ],
+  "weather_source": "forecast",
+  "hyperparameters": {
+    "max_iter": 400,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "random_state": 0
+  }
+}
