@@ -68,8 +68,8 @@
 
 ## 9. Continuous integration
 
-- [ ] 9.1 Add a GitHub Actions workflow running ruff, pytest, and the smoke pipeline (prepare → smoke backtest → cost) on push and pull request; verify it passes on a pull request
-- [ ] 9.2 Upload the backtest results, monitoring report and cost output as artifacts; verify they are downloadable from a run
+- [x] 9.1 Add a GitHub Actions workflow running ruff, pytest, and the smoke pipeline (prepare → smoke backtest → cost) on push and pull request; verify it passes on a pull request
+- [x] 9.2 Upload the backtest results, monitoring report and cost output as artifacts; verify they are downloadable from a run
 - [x] 9.3 Add a CI job that starts the service, calls health and forecast endpoints, and fails when the model version is removed; verify it passes and fails as expected
 
 ## 10. Report and README
