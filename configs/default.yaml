@@ -1,0 +1,48 @@
+# Default configuration for energy-forecast.
+# Values here are read by energy_forecast.config.load_config(). Changing a model value
+# (hyperparameters, features, weather source) changes the model version ID.
+
+forecast:
+  issue_time_local: "10:00"        # issue time, Europe/London, on day D-1
+  issue_day_offset: -1             # forecast for day D is issued on D-1
+  periods_per_day: 48              # half-hours covered by one issued forecast
+  demand_history_min_lag_days: 2   # newest demand used is day D-2
+  mean_window_days: [2, 8]         # mean7 uses the same clock time over D-2 .. D-8
+
+weather:
+  source: forecast                 # forecast (used by the model) or observed (upper bound only)
+  cities:                          # population-weighted proxy for national temperature
+    london: {lat: 51.5074, lon: -0.1278, weight: 0.40}
+    birmingham: {lat: 52.4862, lon: -1.8904, weight: 0.20}
+    manchester: {lat: 53.4808, lon: -2.2426, weight: 0.20}
+    glasgow: {lat: 55.8642, lon: -4.2518, weight: 0.20}
+
+calendar:
+  timezone: Europe/London
+  holiday_calendar: UK             # name of the `holidays` package calendar
+
+study:
+  download_start: "2023-01-01"
+  download_end: "2025-12-31"
+  test_start: "2024-01-01"
+  test_end: "2025-12-31"
+
+model:
+  name: hist_gradient_boosting     # scikit-learn HistGradientBoostingRegressor
+  hyperparameters:
+    max_iter: 400
+    learning_rate: 0.05
+    max_leaf_nodes: 31
+    min_samples_leaf: 40
+    l2_regularization: 1.0
+    random_state: 0
+
+monitoring:
+  rolling_error_window_days: 7     # trailing window for the MAE ratio
+  error_ratio_warning: 1.3         # warn when trailing MAE / backtest MAE exceeds this
+  drift_window_days: 14            # trailing window for input drift
+  drift_threshold_sd: 0.5          # warn when the window mean shifts by more than this many SD
+  missing_actuals_info_days: 2     # info alert when this many recent days lack actuals
+
+serving:
+  model_version: "28f0f702-2025-12-31"  # must exist under analysis/models/; override with ENERGY_FORECAST_MODEL_VERSION
